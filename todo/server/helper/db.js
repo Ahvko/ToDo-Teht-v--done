@@ -4,6 +4,9 @@ dotenv.config()
 
 const { Pool } = pkg
 const environment = process.env.NODE_ENV || 'development'
+console.log('ENV:', environment)
+console.log('Connected DB:', environment === 'development' ? process.env.DB_NAME : process.env.TEST_DB_NAME)
+
 
 const openDb = () => {
   const pool = new Pool({
